@@ -1,0 +1,465 @@
+/* ========================================
+   DISCIPLINA PAGE (Content Detail)
+   ======================================== */
+
+/* Tabs */
+.disciplina-tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  padding: var(--space-md) 0;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.disciplina-tab {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--text-muted);
+  padding-bottom: var(--space-sm);
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.disciplina-tab:hover {
+  color: var(--text-secondary);
+}
+
+.disciplina-tab--active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.disciplina-tab--active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Content list */
+.disciplina-content-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+.content-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.content-item:hover {
+  border-color: var(--border);
+  background: rgba(0, 0, 0, 0.015);
+  box-shadow: var(--shadow-sm);
+}
+
+.content-item__title {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.content-item__arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.content-item:hover .content-item__arrow {
+  transform: translateX(3px);
+  color: var(--primary);
+}
+
+/* Tab content (shared) */
+.disciplina-tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+/* Evaluation cards */
+.disciplina-eval-card {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.disciplina-eval-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.disciplina-eval-card__header h3 {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.disciplina-eval-card p {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.disciplina-eval-card__status {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+.disciplina-eval-card__status--pending {
+  background: rgba(255, 152, 0, 0.1);
+  color: var(--color-orange);
+}
+
+.disciplina-eval-card__status--done {
+  background: rgba(38, 194, 129, 0.1);
+  color: var(--secondary);
+}
+
+.disciplina-eval-card__status--progress {
+  background: rgba(66, 133, 244, 0.1);
+  color: var(--accent);
+}
+
+/* Notes (caderno) */
+.disciplina-note {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.disciplina-note__date {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.disciplina-note__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.disciplina-note__actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.disciplina-note__tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  background: var(--primary-light);
+  color: white;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.disciplina-filter-select {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  outline: none;
+}
+
+.note-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.note-action-btn:hover {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+.note-action-btn--ai:hover {
+  color: var(--accent);
+  background: rgba(46, 125, 50, 0.1);
+}
+
+.note-action-btn--delete:hover {
+  color: var(--color-red);
+}
+
+.note-action-btn--save {
+  padding: 4px 12px;
+  background: var(--primary);
+  color: white;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.note-action-btn--save:hover {
+  background: var(--primary-dark);
+  color: white;
+}
+
+.disciplina-note__edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.disciplina-note__input,
+.disciplina-note__textarea {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  transition: border-color var(--transition-fast);
+}
+
+.disciplina-note__input:focus,
+.disciplina-note__textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.disciplina-note__input {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+}
+
+.disciplina-note h4 {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.disciplina-note p {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.disciplina-add-note-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--primary);
+  color: var(--text-white);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  align-self: flex-start;
+  margin-top: var(--space-sm);
+}
+
+.disciplina-add-note-btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+/* Empty state */
+.disciplina-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  margin-top: var(--space-xl);
+}
+
+.disciplina-empty p {
+  font-size: var(--font-size-base);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Tag Selector */
+.disciplina-note__tag-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.disciplina-note__tag-btn {
+  padding: 6px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.disciplina-note__tag-btn:hover {
+  background: rgba(26, 35, 126, 0.04);
+  color: var(--text-primary);
+}
+
+.disciplina-note__tag-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(26, 35, 126, 0.2);
+}
+
+/* AI Popover */
+.caderno-ai-popover {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85); /* fallback */
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 280px;
+  animation: slideDownFade 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDownFade {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.caderno-ai-popover h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.caderno-ai-popover h4:not(:first-child) {
+  margin-top: 12px;
+}
+
+.caderno-ai-popover__btn {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+.caderno-ai-popover__btn:hover {
+  background: rgba(26, 35, 126, 0.04);
+  border-color: rgba(26, 35, 126, 0.1);
+  color: var(--primary);
+  transform: translateX(2px);
+}
+
+.caderno-ai-popover__input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: var(--font-size-sm);
+  margin-bottom: 10px;
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.caderno-ai-popover__input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.caderno-ai-popover__apply {
+  width: 100%;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(26, 35, 126, 0.2);
+}
+
+.caderno-ai-popover__apply:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(26, 35, 126, 0.3);
+}
+
+.caderno-ai-popover__apply:disabled {
+  background: var(--bg);
+  color: var(--text-muted);
+  box-shadow: none;
+  border: 1px solid var(--border);
+  cursor: not-allowed;
+}
+
+/* Undo AI Button */
+.disciplina-note__undo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  margin-bottom: var(--space-sm);
+  background: rgba(244, 67, 54, 0.06);
+  color: var(--color-red);
+  border: 1px solid rgba(244, 67, 54, 0.2);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.disciplina-note__undo:hover {
+  background: rgba(244, 67, 54, 0.12);
+  transform: translateY(-1px);
+}

@@ -1,0 +1,551 @@
+/* ========================================
+   AULA PAGE — PREMIUM DESIGN
+   ======================================== */
+
+/* Sub-header (compact breadcrumb) */
+.aula-subheader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: var(--space-sm) 0;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: white;
+  min-height: 40px;
+}
+
+.aula-subheader__back {
+  position: absolute;
+  left: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  color: white;
+  transition: all var(--transition-fast);
+  background: rgba(255,255,255,0.12);
+  border: none;
+  cursor: pointer;
+}
+
+.aula-subheader__back:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.aula-subheader__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-xs);
+  color: rgba(255,255,255,0.85);
+}
+
+.aula-subheader__crumb {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+}
+
+.aula-subheader__crumb:hover {
+  opacity: 1;
+}
+
+.aula-subheader__crumb--current {
+  font-weight: 600;
+  opacity: 1;
+}
+
+/* Sidebar toggle */
+.aula-sidebar-toggle {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  width: 28px;
+  height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-left: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.aula-sidebar-toggle:hover {
+  background: var(--bg);
+  color: var(--text-primary);
+  width: 34px;
+}
+
+/* Sidebar */
+.aula-sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 200;
+  backdrop-filter: blur(2px);
+}
+
+.aula-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 260px;
+  background: var(--surface);
+  box-shadow: var(--shadow-xl);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  animation: slideInLeft 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.aula-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.aula-sidebar__header h3 {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.aula-sidebar__header button {
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.aula-sidebar__header button:hover {
+  color: var(--text-primary);
+}
+
+.aula-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+  gap: var(--space-xs);
+}
+
+.aula-sidebar__link {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.aula-sidebar__link:hover {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+/* ---- Hero card ---- */
+.aula-hero {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-lg);
+  padding: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+.aula-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--subject-color);
+}
+
+.aula-hero__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.aula-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.aula-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.aula-hero__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.aula-hero__title {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+
+.aula-hero__teacher {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.aula-hero__teacher-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.aula-hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+/* Classify button */
+.aula-classify-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: all var(--transition-fast);
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+}
+
+.aula-classify-btn:hover {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.aula-classify-btn--done {
+  color: var(--secondary);
+  background: rgba(38, 194, 129, 0.08);
+  border-color: rgba(38, 194, 129, 0.2);
+}
+
+/* Star Explosion */
+.aula-star-explosion {
+  position: absolute;
+  top: 50%;
+  left: 20%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(circle, #fbbf24 20%, transparent 20%),
+    radial-gradient(circle, #fbbf24 20%, transparent 20%),
+    radial-gradient(circle, #fbbf24 20%, transparent 20%),
+    radial-gradient(circle, #fbbf24 20%, transparent 20%),
+    radial-gradient(circle, #fbbf24 20%, transparent 20%),
+    radial-gradient(circle, #fbbf24 20%, transparent 20%);
+  background-size: 8px 8px;
+  background-repeat: no-repeat;
+  animation: starExplode 0.8s ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes starExplode {
+  0% {
+    background-position: 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 50% -20%, 50% 120%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+
+/* ---- Materials section ---- */
+.aula-materials {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-2xl);
+  overflow: hidden;
+}
+
+.aula-materials__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.aula-materials__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.aula-materials__count {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.aula-materials__grid {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Material card */
+.aula-material-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  width: 100%;
+}
+
+.aula-material-card:last-child {
+  border-bottom: none;
+}
+
+.aula-material-card:hover {
+  background: rgba(26, 35, 126, 0.02);
+}
+
+.aula-material-card:hover .aula-material-card__action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.aula-material-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--bg);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.aula-material-card:hover .aula-material-card__icon {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-sm);
+}
+
+.aula-material-card__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+
+.aula-material-card__name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aula-material-card__type {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.aula-material-card__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all var(--transition-fast);
+}
+
+.aula-material-card:hover .aula-material-card__action {
+  background: var(--primary);
+}
+
+.aula-material-card:hover .aula-material-card__action svg {
+  stroke: white;
+}
+
+/* Empty state */
+.aula-materials__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-2xl);
+  text-align: center;
+}
+
+.aula-materials__empty p {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* Undefined / Not yet defined page */
+.aula-undefined {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  min-height: 400px;
+  gap: var(--space-md);
+}
+
+.aula-undefined__icon {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-md);
+}
+
+.aula-undefined h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.aula-undefined p {
+  font-size: var(--font-size-base);
+  color: var(--text-muted);
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.aula-undefined__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--primary);
+  color: var(--text-white);
+  border-radius: 20px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  margin-top: var(--space-md);
+  transition: all var(--transition-fast);
+}
+
+.aula-undefined__btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .aula-hero {
+    flex-direction: column;
+    padding: var(--space-lg);
+  }
+
+  .aula-hero__actions {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+  }
+
+  .aula-hero__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .aula-materials__header {
+    padding: var(--space-md);
+  }
+
+  .aula-material-card {
+    padding: var(--space-md);
+  }
+
+  .aula-material-card__action {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

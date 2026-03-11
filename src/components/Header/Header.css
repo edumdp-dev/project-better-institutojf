@@ -1,0 +1,429 @@
+/* ========================================
+   HEADER COMPONENT
+   ======================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Main top bar */
+.header__bar {
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
+  padding: 0 var(--space-lg);
+  background: var(--primary);
+  color: var(--text-white);
+  position: relative;
+}
+
+/* Logo — left side */
+.header__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.header__logo-img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Navigation — centered */
+.header__nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  height: 100%;
+}
+
+.header__nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 100%;
+  padding: 0 var(--space-xs);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+  position: relative;
+  white-space: nowrap;
+}
+
+.header__nav-item:hover {
+  color: var(--text-white);
+}
+
+.header__nav-item--active {
+  color: var(--text-white);
+}
+
+.header__nav-item--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--secondary);
+  border-radius: 3px 3px 0 0;
+}
+
+.header__nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Actions — right side */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-left: auto;
+  z-index: 2;
+}
+
+.header__action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  color: rgba(255, 255, 255, 0.8);
+  transition: all var(--transition-fast);
+}
+
+.header__action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
+}
+
+/* User */
+.header__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.header__user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.header__user-name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.header__user-class {
+  font-size: var(--font-size-xs);
+  opacity: 0.7;
+}
+
+.header__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ========================================
+   Dropdowns (Settings, Notifications)
+   ======================================== */
+.header__dropdown-container {
+  position: relative;
+}
+
+.header__action-btn.active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.header__badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--color-red);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--primary-dark);
+}
+
+.header__dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 260px;
+  padding: var(--space-sm) 0;
+  z-index: 100;
+  color: var(--text-primary);
+  animation: dropdownIn 0.2s ease forwards;
+  transform-origin: top right;
+}
+
+.header__dropdown--notif {
+  min-width: 320px;
+  right: -20px; /* Slight offset to prevent cutting off if too close to right edge */
+  max-width: calc(100vw - 40px);
+}
+
+.header__dropdown--info {
+  min-width: 320px;
+  right: -50px;
+}
+
+@keyframes dropdownIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.header__dropdown h4 {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header__dropdown-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px var(--space-md);
+  background: none;
+  border: none;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.header__dropdown-item:hover {
+  background: rgba(26, 35, 126, 0.04);
+}
+
+.header__dropdown-item.text-red {
+  color: var(--color-red);
+  font-weight: 500;
+}
+
+/* Toggle Switch (Dark Mode) */
+.header__dropdown-item--toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--border);
+  transition: .4s;
+  border-radius: 20px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+  background-color: var(--secondary);
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(16px);
+}
+
+/* Notification Items */
+.header__notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  line-height: 1.4;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header__notif-item:last-of-type {
+  border-bottom: none;
+}
+
+.header__notif-item p {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+.header__notif-item strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.header__notif-item small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.header__notif-item--read {
+  opacity: 0.6;
+}
+
+.header__notif-item--read:hover {
+  opacity: 0.8;
+}
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.header__dropdown-view-all {
+  display: block;
+  width: 100%;
+  padding: var(--space-sm);
+  text-align: center;
+  background: var(--bg);
+  color: var(--primary);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  border: none;
+  cursor: pointer;
+  border-top: 1px solid var(--border-light);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.header__dropdown-view-all:hover {
+  text-decoration: underline;
+}
+
+/* Discipline sub-bar */
+.header__discipline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-lg);
+  min-height: var(--subheader-height);
+  background: var(--secondary);
+  color: var(--text-white);
+  width: 100%;
+  animation: disciplineBarSlideDown 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes disciplineBarSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header__discipline-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.header__discipline-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+/* ---- Header animations ---- */
+.header__nav-item {
+  animation: headerNavFadeIn 0.4s ease both;
+}
+
+.header__nav-item:nth-child(1) { animation-delay: 0.05s; }
+.header__nav-item:nth-child(2) { animation-delay: 0.1s; }
+.header__nav-item:nth-child(3) { animation-delay: 0.15s; }
+
+@keyframes headerNavFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header__logo-img {
+  animation: headerLogoIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes headerLogoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
